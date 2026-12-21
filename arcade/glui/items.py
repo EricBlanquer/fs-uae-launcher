@@ -18,7 +18,7 @@ from fsgs.platform import PlatformHandler
 from fsui.qt import QColor
 
 from .bottombar import FAVORITE_COLOR, FAVORITE_MARK
-from .cards import render_card_label, render_card_texture
+from .cards import COVER_SIZE, render_card_label, render_card_texture
 from .errordialog import show_exception
 from .font import BitmapFont
 from .opengl import fs_emu_blending, fs_emu_texturing
@@ -29,6 +29,7 @@ FAVORITE_LABEL_COLOR = QColor.fromRgbF(*FAVORITE_COLOR)
 DIRTY_WHILE_NOT_LOADED = True
 
 PREVIEW_GAME_COUNT = 5
+SCREEN_COUNT = 5
 EARLIEST_GAME_YEAR = 1950
 PREVIEW_MOSAIC_SIZE = 4
 
@@ -556,7 +557,8 @@ class CategoryItem(MenuItem):
 
     def get_preview_games(self):
         if self._preview_games is None:
-            games = [game for game in self.find_games() if game.has_cover()]
+            games = [game for game in self.find_games() if game.has_picture()]
+            games = [game for game in games if game.has_cover()] or games
             if len(games) > PREVIEW_GAME_COUNT:
                 games = self.choose_preview_games(games)
             self._preview_games = games
@@ -582,12 +584,22 @@ class CategoryItem(MenuItem):
     def render_label(self, width, height):
         render_card_label(self.title, width, height)
 
-    def get_screen_texture(self, n):
+    def get_preview_screens(self):
+        """The games' pictures in turn: the first one of each game, then the second ones..."""
         games = self.get_preview_games()
-        if not games:
+        return [
+            (game, n)
+            for n in range(1, SCREEN_COUNT + 1)
+            for game in games
+            if n <= len(game.get_screen_paths())
+        ]
+
+    def get_screen_texture(self, n):
+        screens = self.get_preview_screens()
+        if n > len(screens):
             return MenuItem.get_screen_texture(self, n)
-        game = games[(n - 1) % len(games)]
-        return game.get_screen_texture((n - 1) // len(games) + 1)
+        game, game_screen = screens[n - 1]
+        return game.get_screen_texture(game_screen)
 
 
 class AutoExpandItem(CategoryItem):
@@ -1338,8 +1350,28 @@ class GameItem(MenuItem):
     def get_default_texture(self):
         return Texture.missing_cover
 
+    @property
+    def cover(self):
+        return self.game_info[5]
+
+    @property
+    def title_picture(self):
+        return self.game_info[6]
+
+    @property
+    def screenshots(self):
+        return [screenshot for screenshot in self.game_info[7 : 7 + SCREEN_COUNT] if screenshot]
+
     def has_cover(self):
-        return bool(self.game_info[5])
+        return bool(self.cover)
+
+    def has_picture(self):
+        return bool(self.cover or self.title_picture or self.screenshots)
+
+    def render(self, width, height, *args, **kwargs):
+        MenuItem.render(self, width, height, *args, **kwargs)
+        if not self.cover and not self.title_picture:
+            render_card_label(self.title, width, height)
 
     @memoize
     def get_image_path(self):
@@ -1376,9 +1408,10 @@ class GameItem(MenuItem):
         #         cmp_name, "front.jpg")
         # return path
         # return self.game_info[5] + "?s=512&t=jpg"
-        if not self.game_info[5]:
-            return None
-        return self.game_info[5] + "?w=480&h=640&t=cc&f=jpg"
+        for picture in [self.cover, self.title_picture, *self.screenshots]:
+            if picture:
+                return picture + "?w={}&h={}&t=cc&f=jpg".format(*COVER_SIZE)
+        return None
 
     # @memoize
     # def get_image_files(self):
@@ -1396,37 +1429,20 @@ class GameItem(MenuItem):
         return []
 
     @memoize
+    def get_screen_paths(self):
+        """The screenshots, then the title picture and the cover if some screenshots are missing."""
+        paths = [
+            picture + "?s=1x" for picture in [*self.screenshots, self.title_picture] if picture
+        ]
+        if self.has_cover():
+            paths.append(self.get_image_path())
+        return paths[:SCREEN_COUNT]
+
     def get_screen_path(self, n):
-        # cmp_name = NameUtil.create_cmpname(self.name)
-        # base_path = os.path.join(GameCenter.data_dir, "info")
-        # path = os.path.join(base_path, NameUtil.create_cmpname(self.platform),
-        #         cmp_name, "screen{0}.png".format(n))
-        # if not os.path.exists(path):
-        #     base_path = "c:\\data\\game\\info"
-        #     path = os.path.join(base_path, NameUtil.create_cmpname(
-        #             self.platform), cmp_name, "screen{0}.png".format(n))
-        # if not os.path.exists(path):
-        #     return None
-
-        assert 1 <= n <= 5
-        value = self.game_info[7 + n - 1]
-        # if value:
-        #     value = "sha1:" + value
-
-        # """
-        # if n == 1:
-        #     name = "screen1.png"
-        # elif n == 2:
-        #     name = "title.png"
-        # else:
-        #     name = "screen{0}.png".format(n - 1)
-        # """
-        # name = "screen{0}.png".format(n)
-        # path = os.path.join(NameUtil.create_cmpname(
-        #         self.platform), cmp_name, name)
-        if not value:
+        paths = self.get_screen_paths()
+        if n > len(paths):
             return None
-        return value + "?s=1x"
+        return paths[n - 1]
 
     def get_screen_texture(self, n):
         path = self.get_screen_path(n)
