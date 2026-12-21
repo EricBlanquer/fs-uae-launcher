@@ -1,11 +1,13 @@
-from arcade.glui.opengl import fs_emu_blending, fs_emu_texturing
 from OpenGL import GL as gl
 
+from arcade.glui.opengl import fs_emu_blending, fs_emu_texturing
 from arcade.glui.render import Render
 from arcade.notification import Notification
 
 START_X = 20
 START_Y = 1080 - 60 - 20
+PADDING = 23
+LINE_SPACING = 2
 
 
 # noinspection PyAttributeOutsideInit
@@ -52,8 +54,10 @@ class NotificationRender(object):
     @classmethod
     def render_one(cls, notification):
         notification.show()
-        w = 500
-        h = 100
+        lines = notification.text.split("\n")
+        sizes = [Render.get().measure_text(line, cls.font) for line in lines]
+        w = max(tw for tw, _ in sizes) + 2 * PADDING
+        h = sum(th for _, th in sizes) + LINE_SPACING * (len(lines) - 1) + 2 * PADDING
         x = START_X
         y = cls.y
         z = 0.9
@@ -71,15 +75,11 @@ class NotificationRender(object):
         gl.glVertex3f(x, y + h, z)
         gl.glEnd()
 
-        lines = notification.text.split("\n")
-        y += h - 23
-        for line in lines:
-            tw, th = Render.get().measure_text(line, cls.font)
+        y += h - PADDING
+        for line, (_, th) in zip(lines, sizes, strict=True):
             y -= th
-            Render.get().text(
-                line, cls.font, x + 23, y, color=(0.2, 0.2, 0.0, 1.0)
-            )
-            y -= 2
+            Render.get().text(line, cls.font, x + PADDING, y, color=(0.2, 0.2, 0.0, 1.0))
+            y -= LINE_SPACING
         # cls.y += h + 15
         cls.y -= h + 20
         gl.glEnable(gl.GL_DEPTH_TEST)
