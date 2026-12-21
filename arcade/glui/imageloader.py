@@ -21,6 +21,11 @@ READ_TIMEOUT = 20
 error_set = set()
 
 
+def is_image_missing(path):
+    """Whether loading the image failed, for instance because the server does not have it."""
+    return path in error_set
+
+
 @lru_cache()
 def get_cache_zip_for_sha1(sha1):
     zip_path = os.path.join(FSGSDirectories.images_dir(), sha1[:2] + ".zip")

@@ -21,6 +21,7 @@ from .bottombar import FAVORITE_COLOR, FAVORITE_MARK
 from .cards import COVER_SIZE, render_card_label, render_card_texture
 from .errordialog import show_exception
 from .font import BitmapFont
+from .imageloader import is_image_missing
 from .opengl import fs_emu_blending, fs_emu_texturing
 from .render import Render
 
@@ -1214,6 +1215,10 @@ class KeywordItem(AutoExpandItem):
         #     return game_filter
 
 
+def get_card_image_path(picture):
+    return picture + "?w={}&h={}&t=cc&f=jpg".format(*COVER_SIZE)
+
+
 class GameItem(MenuItem):
     def __init__(self, game_info):
         MenuItem.__init__(self)
@@ -1373,7 +1378,6 @@ class GameItem(MenuItem):
         if not self.cover and not self.title_picture:
             render_card_label(self.title, width, height)
 
-    @memoize
     def get_image_path(self):
         # FIXME: FIXME: DISABLED TEMPORARILY
         # FIXME: USING 512-size only for now
@@ -1410,7 +1414,9 @@ class GameItem(MenuItem):
         # return self.game_info[5] + "?s=512&t=jpg"
         for picture in [self.cover, self.title_picture, *self.screenshots]:
             if picture:
-                return picture + "?w={}&h={}&t=cc&f=jpg".format(*COVER_SIZE)
+                path = get_card_image_path(picture)
+                if not is_image_missing(path):
+                    return path
         return None
 
     # @memoize
@@ -1420,7 +1426,6 @@ class GameItem(MenuItem):
     #         return [path]
     #     return []
 
-    @memoize
     def get_image_files(self):
         path = self.get_image_path()
         # if path and os.path.exists(path):
@@ -1428,15 +1433,14 @@ class GameItem(MenuItem):
             return [path]
         return []
 
-    @memoize
     def get_screen_paths(self):
         """The screenshots, then the title picture and the cover if some screenshots are missing."""
         paths = [
             picture + "?s=1x" for picture in [*self.screenshots, self.title_picture] if picture
         ]
         if self.has_cover():
-            paths.append(self.get_image_path())
-        return paths[:SCREEN_COUNT]
+            paths.append(get_card_image_path(self.cover))
+        return [path for path in paths if not is_image_missing(path)][:SCREEN_COUNT]
 
     def get_screen_path(self, n):
         paths = self.get_screen_paths()
