@@ -123,6 +123,11 @@ class ValueConfigLoader(object):
             self.config[key] = value
 
         if self.config.get(Option.X_WHDLOAD_ARGS):
+            model = self.config.get("amiga_model", "")
+            if model in whdload.MODELS_WITH_68000 and whdload.slave_needs_a1200(
+                self.read_whdload_slave()
+            ):
+                whdload.use_a1200(self.config)
             whdload.override_config(self.config)
 
         if (
@@ -135,6 +140,15 @@ class ValueConfigLoader(object):
         self.set_name_and_uuid()
         self.contract_paths()
         return self.get_config()
+
+    def read_whdload_slave(self):
+        slave_name = self.config[Option.X_WHDLOAD_ARGS].split(" ", 1)[0].lower()
+        for file in json.loads(self.values.get("file_list", "[]")):
+            if file["name"].lower().rsplit("/", 1)[-1] == slave_name:
+                uri = fsgs.file.find_by_sha1(file["sha1"])
+                if uri and not uri.startswith("locker://"):
+                    return fsgs.file.open(uri).read()
+        return b""
 
     def check_all_files(self):
         file_list_json = self.values.get("file_list", "[]")
