@@ -117,6 +117,9 @@ def main():
 
     application.run()
     print("application.run returned")
+    from arcade.glui.window import save_menu
+
+    save_menu()
 
     application.stop()
     ImageLoader.get().stop()
