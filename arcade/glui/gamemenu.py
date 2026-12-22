@@ -15,6 +15,7 @@ from arcade.glui.render import Render
 from arcade.glui.state import State
 from arcade.glui.texture import Texture
 from arcade.glui.topmenu import GameCenterItem
+from arcade.glui.translation import translated_description
 from arcade.option import Option
 from arcade.resources import gettext
 from fsgs.context import fsgs
@@ -695,6 +696,8 @@ class GameInfoPanel(Navigatable):
         self.config_list = []
         self.layout_values = None
         self.layout_key = None
+        self.layout_text = None
+        self.description = ""
         self.rows = []
         self.lines = []
         self.count = 0
@@ -792,26 +795,30 @@ class GameInfoPanel(Navigatable):
 
     def layout(self, values):
         key = (Font.list_subtitle_font.size, Font.main_path_font.size)
-        if values is self.layout_values and key == self.layout_key:
-            return
-        self.layout_values = values
-        self.layout_key = key
-        self.offset = 0
+        if values is not self.layout_values or key != self.layout_key:
+            self.layout_values = values
+            self.layout_key = key
+            self.layout_text = None
+            self.description = game_description(values)
 
-        def measure_value(text):
-            return Render.get().measure_text(text, Font.main_path_font)[0]
+            def measure_value(text):
+                return Render.get().measure_text(text, Font.main_path_font)[0]
+
+            value_width = INFO_RIGHT - INFO_VALUE_LEFT
+            self.rows = [
+                (label, shorten(value, value_width, measure_value))
+                for label, value in info_rows(values)
+            ]
+        text = translated_description(self.description)
+        if text == self.layout_text:
+            return
+        self.layout_text = text
+        self.offset = 0
 
         def measure_line(text):
             return Render.get().measure_text(text, Font.list_subtitle_font)[0]
 
-        value_width = INFO_RIGHT - INFO_VALUE_LEFT
-        self.rows = [
-            (label, shorten(value, value_width, measure_value))
-            for label, value in info_rows(values)
-        ]
-        self.lines = wrap_text(
-            game_description(values), INFO_RIGHT - INFO_LEFT, measure_line
-        )
+        self.lines = wrap_text(text, INFO_RIGHT - INFO_LEFT, measure_line)
         top = INFO_TOP - len(self.rows) * INFO_ROW_HEIGHT
         top -= INFO_DESCRIPTION_GAP
         self.count = (top - INFO_BOTTOM) // INFO_LINE_HEIGHT + 1
