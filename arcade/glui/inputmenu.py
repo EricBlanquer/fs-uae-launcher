@@ -252,11 +252,11 @@ class InputMenu(Menu):
 
         if len(self.controller.ports) == 0:
             color = (1.0, 0.0, 0.0, 1.0)
-            text = "No input configuration needed"
+            text = gettext("No input configuration needed")
             Render.get().text(
                 text, Font.main_path_font, 200, 730, 400, color=color, halign=0
             )
-            text = "Press enter or primary key to start game"
+            text = gettext("Press enter or primary key to start game")
             Render.get().text(
                 text, Font.main_path_font, 200, 670, 400, color=color, halign=0
             )
@@ -291,14 +291,16 @@ class InputMenu(Menu):
         for port, input_ in enumerate(self.controller.ports):
             x = column_width * (port + 1) - column_width // 2
             render_centered(
-                input_.name.upper(),
+                gettext(input_.name).upper(),
                 Font.main_path_font,
                 x,
                 800,
                 column_width,
                 HEADING_COLOR,
             )
-            text = gettext("Game expects: {0}").format(input_.description)
+            text = gettext("Game expects: {0}").format(
+                gettext(input_.description)
+            )
             render_centered(
                 text, Font.list_subtitle_font, x, 765, column_width, HINT_COLOR
             )
@@ -308,7 +310,7 @@ class InputMenu(Menu):
             )
             if input_.device_id:
                 device = self.device_data[input_.device_id]["device"]
-                text, color = device.name.upper(), TEXT_COLOR
+                text, color = gettext(device.name).upper(), TEXT_COLOR
             else:
                 text, color = gettext("Nothing").upper(), UNUSABLE_COLOR
             render_centered(
@@ -332,10 +334,10 @@ class InputMenu(Menu):
                 )
             for row, device in enumerate(waiting):
                 if self.device_data[device.id]["ok"]:
-                    text, color = device.name.upper(), TEXT_COLOR
+                    text, color = gettext(device.name).upper(), TEXT_COLOR
                 else:
                     text = gettext("{0} (not usable here)").format(
-                        device.name.upper()
+                        gettext(device.name).upper()
                     )
                     color = UNUSABLE_COLOR
                 render_centered(
@@ -354,7 +356,7 @@ class InputMenu(Menu):
         )
         text = gettext(
             "Enter / A on the controller plugged in {0}, or a click, starts the game."
-        ).format(self.controller.ports[0].name.upper())
+        ).format(gettext(self.controller.ports[0].name).upper())
         render_centered(
             text, Font.list_subtitle_font, 0, 265, 1920, HINT_COLOR
         )

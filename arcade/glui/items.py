@@ -650,7 +650,7 @@ class ListMenuItem(CategoryItem):
     def __init__(self):
         CategoryItem.__init__(self)
         self.title = gettext("List")
-        self.path_title_active = "Choose List"
+        self.path_title_active = gettext("Choose List")
 
     def is_offered(self):
         return bool(ListItem.get_game_lists())
@@ -750,7 +750,7 @@ class PlatformMenuItem(CategoryItem):
     def __init__(self):
         CategoryItem.__init__(self)
         self.title = gettext("Platform")
-        self.path_title_active = "Choose Platform"
+        self.path_title_active = gettext("Choose Platform")
 
     def is_offered(self):
         return len(self.find_platforms()) > 1
@@ -955,7 +955,7 @@ class AllMenuItem(AutoExpandItem):
     def __init__(self):
         AutoExpandItem.__init__(self)
         self.title = gettext("All")
-        self.path_title = "All Games"
+        self.path_title = gettext("All Games")
 
     def get_category_filter(self):
         def category_filter(category):
@@ -973,7 +973,7 @@ class ShuffleMenuItem(CategoryItem):
     def __init__(self):
         CategoryItem.__init__(self)
         self.title = gettext("Shuffle")
-        self.path_title = "Shuffle"
+        self.path_title = gettext("Shuffle")
         # FIXME: Sort game list in random order
 
     def choose_preview_games(self, games):
@@ -994,7 +994,7 @@ class LetterMenuItem(CategoryItem):
     def __init__(self):
         CategoryItem.__init__(self)
         self.title = gettext("Letter")
-        self.path_title_active = "Choose Letter"
+        self.path_title_active = gettext("Choose Letter")
 
     def activate(self, menu):
         print("LetterMenuItem.activate")
@@ -1079,7 +1079,7 @@ class GenreMenuItem(FilterMenuItem):
     def __init__(self):
         FilterMenuItem.__init__(self)
         self.title = gettext("Genre")
-        self.path_title_active = "Choose Genre"
+        self.path_title_active = gettext("Choose Genre")
         self.menu_title = gettext("Select Genre")
 
     def create_choices(self, menu_path):
@@ -1108,7 +1108,7 @@ class YearMenuItem(FilterMenuItem):
     def __init__(self):
         FilterMenuItem.__init__(self)
         self.title = gettext("Year")
-        self.path_title_active = "Choose Year"
+        self.path_title_active = gettext("Choose Year")
         self.menu_title = gettext("Select Year")
 
     def create_choices(self, menu_path):
@@ -1146,7 +1146,7 @@ class PlayersMenuItem(FilterMenuItem):
     def __init__(self):
         FilterMenuItem.__init__(self)
         self.title = gettext("Players")
-        self.path_title_active = "Choose Players"
+        self.path_title_active = gettext("Choose Players")
         self.menu_title = gettext("Select Players")
 
     def create_choices(self, menu_path):
@@ -1174,7 +1174,7 @@ class KeywordMenuItem(MenuItem):
     def __init__(self):
         MenuItem.__init__(self)
         self.title = gettext("Keyword")
-        self.path_title_active = "Choose Keyword"
+        self.path_title_active = gettext("Choose Keyword")
 
     def activate(self, menu):
         print("KeywordMenuItem.activate")
@@ -1238,7 +1238,7 @@ class GameItem(MenuItem):
 
         # when a game item is the selected item in the parent menu,
         # we are displaying category items
-        self.path_title_active = "Add Filter"
+        self.path_title_active = gettext("Add Filter")
 
         # self.name = name
         self.configurations = []

@@ -16,14 +16,32 @@ msgstr ""
 "X-Crowdin-Language: fr\n"
 "X-Crowdin-File: fs-uae-launcher.pot\n"
 
+msgid "1 Player"
+msgstr "1 joueur"
+
 msgid "16-bit"
 msgstr "16-bits"
+
+msgid "2 Players"
+msgstr "2 joueurs"
+
+msgid "2 Players at Once"
+msgstr "2 joueurs en même temps"
+
+msgid "3 Players"
+msgstr "3 joueurs"
 
 msgid "32-bit BGRA"
 msgstr "32-bits BGRA"
 
 msgid "32-bit RGBA"
 msgstr "32-bits RGBA"
+
+msgid "4 Players"
+msgstr "4 joueurs"
+
+msgid "4 Players at Once"
+msgstr "4 joueurs en même temps"
 
 msgid "640x400 + Border"
 msgstr "640x400 + Bordures"
@@ -65,6 +83,12 @@ msgstr "Accepter"
 msgid "Accuracy:"
 msgstr "Précision :"
 
+msgid "Action"
+msgstr "Action"
+
+msgid "Action Adventure"
+msgstr "Action-aventure"
+
 msgid "Add"
 msgstr "Ajouter"
 
@@ -74,11 +98,20 @@ msgstr "Ajouter Répertoire au Chemin de Recherche"
 msgid "Add Files to List"
 msgstr "Ajouter Fichiers à la Liste"
 
+msgid "Add Filter"
+msgstr "Ajouter un filtre"
+
 msgid "Add Multiple CD-ROMs at Once"
 msgstr "Ajouter Plusieurs CD-ROMS  à la Fois"
 
 msgid "Add Multiple Floppies at Once"
 msgstr "Ajouter Plusieurs Disquettes à la fois"
+
+msgid "Add to Favorites"
+msgstr "Ajouter aux favoris"
+
+msgid "Added to Favorites"
+msgstr "Ajouté aux favoris"
 
 msgid "Additional Configuration"
 msgstr "Configuration Supplémentaire"
@@ -100,6 +133,9 @@ msgstr "Vidéo Avancée"
 
 msgid "Advanced Video Settings"
 msgstr "Options Vidéos Avancées"
+
+msgid "Adventure"
+msgstr "Aventure"
 
 msgid "All"
 msgstr "Tout"
@@ -124,6 +160,9 @@ msgstr "Souris Amiga"
 
 msgid "An Error Occurred"
 msgstr "Une Erreur s'est Produite"
+
+msgid "Arcade"
+msgstr "Arcade"
 
 msgid "Arcade Fullscreen"
 msgstr "Arcade Plein Écran"
@@ -191,6 +230,9 @@ msgstr "Jeux Disponibles et Téléchargeables"
 msgid "Bad Variant"
 msgstr "Mauvaise Variante"
 
+msgid "Beat 'em up"
+msgstr "Beat 'em up"
+
 msgid "Best Variant"
 msgstr "Meilleure Variante"
 
@@ -199,6 +241,12 @@ msgstr "Kit SCSI Blizzard"
 
 msgid "Blue"
 msgstr "Bleu"
+
+msgid "Board Game"
+msgstr "Jeu de plateau"
+
+msgid "Breakout"
+msgstr "Casse-briques"
 
 msgid "Browse"
 msgstr "Parcourir"
@@ -221,6 +269,9 @@ msgstr "Lecteurs CD-ROM"
 msgid "CD-ROMs"
 msgstr "CD-ROMS"
 
+msgid "CD32 Gamepad"
+msgstr "Manette CD32"
+
 msgid "CD32 Pad"
 msgstr "Pad CD32"
 
@@ -236,6 +287,9 @@ msgstr "Annuler"
 #, python-brace-format
 msgid "Cannot find required ROM file: {name}"
 msgstr "Ne peut pas trouver le fichier ROM requis : {name}"
+
+msgid "Card Game"
+msgstr "Jeu de cartes"
 
 msgid "Cartridge"
 msgstr "Cartouche"
@@ -267,17 +321,38 @@ msgstr "Choisir ROM Etendue"
 msgid "Choose Floppy Image"
 msgstr "Choisir une Disquette"
 
+msgid "Choose Genre"
+msgstr "Choisir un genre"
+
 msgid "Choose Hard Drive"
 msgstr "Choisir un Disque Dur"
 
+msgid "Choose Keyword"
+msgstr "Choisir un mot-clé"
+
 msgid "Choose Kickstart ROM"
 msgstr "Choisir une ROM Kickstart"
+
+msgid "Choose Letter"
+msgstr "Choisir une lettre"
+
+msgid "Choose List"
+msgstr "Choisir une liste"
+
+msgid "Choose Platform"
+msgstr "Choisir une plateforme"
+
+msgid "Choose Players"
+msgstr "Choisir le nombre de joueurs"
 
 msgid "Choose Tape Image"
 msgstr "Choisir une image de Cassette"
 
 msgid "Choose Type"
 msgstr "Choisir un type"
+
+msgid "Choose Year"
+msgstr "Choisir une année"
 
 msgid "Choose what folders you want to scan for Amiga files"
 msgstr "Choisissez quels dossiers vous souhaitez analyser pour les fichiers Amiga"
@@ -431,6 +506,9 @@ msgstr "En fonction de votre système d'exploitation et des pilotes OpenGL, la s
 msgid "Depending on your OS and OpenGL drivers, video synchronization can use needlessly much CPU (esp. applies to Linux). You can experiment with different sync methods to improve performance."
 msgstr "Selon les pilotes de votre OS et OpenGL, la synchronisation vidéo peut utiliser inutilement beaucoup de puissance processeur (particulièrement sous Linux). Vous pouvez expérimenter avec des méthodes de synchronisation différentes pour améliorer les performances."
 
+msgid "Developer"
+msgstr "Développeur"
+
 msgid "Did not find required Kickstart or ROM for {}. Wanted one of these files: {}"
 msgstr "N'as pas trouvé le Kickstart ou la ROM pour {}. Un des ces fichiers est requis : {}"
 
@@ -483,11 +561,17 @@ msgstr "Téléchargement {0}..."
 msgid "Drive Count"
 msgstr "Nombre de disque"
 
+msgid "Dungeon Crawler"
+msgstr "Exploration de donjons"
+
 msgid "E-mail address for MyMemory in Arcade (50,000 characters a day instead of 5,000)"
 msgstr "Courriel pour MyMemory dans Arcade (50 000 caractères par jour au lieu de 5 000)"
 
 msgid "E-mail:"
 msgstr "Courriel :"
+
+msgid "Educational"
+msgstr "Éducatif"
 
 msgid "Eject"
 msgstr "Ejecter"
@@ -506,6 +590,10 @@ msgstr "Activer l'option suivante synchronise l'émulation à l'écran lorsque l
 
 msgid "Enabling the following option will synchronize the emulation to the display when the emulation refresh rate matches thescreen refresh rate."
 msgstr "Activer l'option suivante synchronise l'émulation à l'écran lorsque le taux de rafraîchissement d'émulation correspond à la fréquence de rafraîchissement du moniteur."
+
+#, python-brace-format
+msgid "Enter / A on the controller plugged in {0}, or a click, starts the game."
+msgstr "Entrée / A sur la manette branchée en {0}, ou un clic, lance le jeu."
 
 msgid "Error moving file into place"
 msgstr "Erreur de déplacement de fichier"
@@ -546,6 +634,9 @@ msgstr "Obtention des informations de synchronisation ..."
 msgid "Fetching user game ratings ({0})"
 msgstr "Obtention de l'évaluation des jeux utilisateur ({0})"
 
+msgid "Fighting"
+msgstr "Combat"
+
 msgid "File Database"
 msgstr "Base de données de fichier"
 
@@ -570,6 +661,9 @@ msgstr "Filtres"
 msgid "Finding files eligible for OAGD.net Locker"
 msgstr "Recherche de fichiers éligibles pour OpenRetro.org Locker"
 
+msgid "Flight"
+msgstr "Aviation"
+
 msgid "Floppies"
 msgstr "Disquettes"
 
@@ -584,6 +678,9 @@ msgstr "Volume du lecteur de disquette"
 
 msgid "Floppy Drives"
 msgstr "Lecteurs de Disquettes"
+
+msgid "Football"
+msgstr "Football"
 
 msgid "Forgot your password?"
 msgstr "Vous avez oublié votre mot de passe?"
@@ -609,6 +706,9 @@ msgstr "Mode Plein Ecran"
 msgid "Fullscreen Window"
 msgstr "Fenêtre Plein Ecran"
 
+msgid "Game Control"
+msgstr "Jeu"
+
 msgid "Game Database"
 msgstr "Base de Données des Jeux"
 
@@ -618,11 +718,21 @@ msgstr "Paramètres de la Base de Données des Jeux"
 msgid "Game Platforms"
 msgstr "Plates-formes de jeu"
 
+#, python-brace-format
+msgid "Game expects: {0}"
+msgstr "Le jeu attend : {0}"
+
 msgid "Gamepad"
 msgstr "Manette de Jeu"
 
 msgid "Games"
 msgstr "Jeux"
+
+msgid "Genre"
+msgstr "Genre"
+
+msgid "Golf"
+msgstr "Golf"
 
 msgid "Good Variant"
 msgstr "Bonne Variante"
@@ -674,6 +784,9 @@ msgstr "Élevé"
 
 msgid "Home"
 msgstr "Accueil"
+
+msgid "Horror"
+msgstr "Horreur"
 
 msgid "How to achieve perfectly smooth scrolling"
 msgstr "Comment parvenir à un défilement parfaitement fluide"
@@ -733,6 +846,9 @@ msgstr "Joystick"
 msgid "Joystick & Mouse Port"
 msgstr "Port Joystick & Souris"
 
+msgid "Joystick Port"
+msgstr "Port joystick"
+
 msgid "Joystick Ports"
 msgstr "Ports Joystick"
 
@@ -780,6 +896,9 @@ msgstr "Lancement du Jeu"
 
 msgid "Left"
 msgstr "Gauche"
+
+msgid "Left / Right on a controller moves it between the ports, Enter / A plugs it in."
+msgstr "Gauche / Droite sur une manette la fait passer d'un port à l'autre, Entrée / A la branche."
 
 msgid "Legacy Scaling"
 msgstr "Ancienne Mise à l’Échelle"
@@ -844,8 +963,14 @@ msgstr "Maintenance"
 msgid "Make:"
 msgstr "Marque :"
 
+msgid "Management"
+msgstr "Gestion"
+
 msgid "Max Scaling"
 msgstr "Mise à l’Échelle Max"
+
+msgid "Maze"
+msgstr "Labyrinthe"
 
 msgid "Media Swap List"
 msgstr "Liste d’Échange de Média"
@@ -876,6 +1001,9 @@ msgstr "Surveiller pour afficher FS-UAE (gauche, milieu-gauche, milieu-droit, dr
 
 msgid "Mouse"
 msgstr "Souris"
+
+msgid "Mouse Port"
+msgstr "Port souris"
 
 msgid "Mouse Settings"
 msgstr "Paramètres Souris"
@@ -935,11 +1063,17 @@ msgstr "Pas de Protection"
 msgid "No Scaling"
 msgstr "Pas de Mise à l’Échelle"
 
+msgid "No Search Results"
+msgstr "Aucun résultat"
+
 msgid "No Smoothing"
 msgstr "Pas de Lissage Automatique"
 
 msgid "No extended kickstart found for this model. Try 'scan' function."
 msgstr "Pas de Kickstart étendu trouvé pour ce modèle. Essayez la fonction 'Analyse'."
+
+msgid "No input configuration needed"
+msgstr "Aucune manette à configurer"
 
 msgid "No scan in progress"
 msgstr "Pas d'analyse en cours"
@@ -952,6 +1086,9 @@ msgstr "Non connecté"
 
 msgid "Note: This is an experimental feature. Additional plugins are needed."
 msgstr "Note : Ceci est une fonctionnalité expérimentale. Des Plugins additionnels sont nécessaires."
+
+msgid "Nothing"
+msgstr "Rien"
 
 msgid "OAGD.net Locker Uploader"
 msgstr "Téléversement OpenRetro.org Locker"
@@ -981,6 +1118,9 @@ msgstr "Options pour le support de WHDLoad dans le Lanceur FS-UAE"
 msgid "Other Device"
 msgstr "Autres Périphériques"
 
+msgid "Other Variants"
+msgstr "Autres variantes"
+
 #, python-brace-format
 msgid "Outdated plugins: {0}"
 msgstr "Plugins Périmés : {0}"
@@ -1000,6 +1140,9 @@ msgstr "Joysticks sur port parallèle"
 msgid "Password:"
 msgstr "Mot de passe :"
 
+msgid "Pinball"
+msgstr "Flipper"
+
 msgid "Pixel Doubling"
 msgstr "Doublement de pixel"
 
@@ -1009,14 +1152,26 @@ msgstr "Plateforme"
 msgid "Platform & Model"
 msgstr "Modèle & Plateforme"
 
+msgid "Play Game"
+msgstr "Jouer"
+
+msgid "Players"
+msgstr "Joueurs"
+
 msgid "Please open the following web page and download the game from there:"
 msgstr "Veuillez s'il vous plaît ouvrir la page web suivante et télécharger le jeu à partir d'ici :"
 
 msgid "Please wait..."
 msgstr "Patientez S.V.P."
 
+msgid "Plugged in"
+msgstr "Branché"
+
 msgid "Plugins"
 msgstr "Plugins"
+
+msgid "Point and Click"
+msgstr "Pointer-cliquer"
 
 msgid "Preferred Controllers"
 msgstr "Contrôleurs Préférés"
@@ -1042,20 +1197,38 @@ msgstr "Préparation ROMs Kickstart..."
 msgid "Preparing..."
 msgstr "Préparations..."
 
+msgid "Press Enter / A to plug in"
+msgstr "Entrée / A pour brancher"
+
+msgid "Press enter or primary key to start game"
+msgstr "Appuyez sur Entrée ou sur le bouton principal pour lancer le jeu"
+
 msgid "Prev"
 msgstr "Précédent"
+
+msgid "Publisher"
+msgstr "Éditeur"
 
 msgid "Purging old entries..."
 msgstr "Purge des anciennes entrées ..."
 
+msgid "Puzzle"
+msgstr "Réflexion"
+
 msgid "Quit"
 msgstr "Quitter"
+
+msgid "Quiz"
+msgstr "Quiz"
 
 msgid "ROM & RAM"
 msgstr "ROM & RAM"
 
 msgid "ROM and RAM"
 msgstr "ROM et RAM"
+
+msgid "Racing"
+msgstr "Course"
 
 msgid "Rate Variant"
 msgstr "Noter une variante"
@@ -1081,6 +1254,12 @@ msgstr "Supprimer Répertoire du Chemin de Recherche"
 
 msgid "Remove Selected Files"
 msgstr "Supprimer les Fichiers Sélectionnés"
+
+msgid "Remove from Favorites"
+msgstr "Retirer des favoris"
+
+msgid "Removed from Favorites"
+msgstr "Retiré des favoris"
 
 #, python-brace-format
 msgid "Removing list {0}"
@@ -1110,6 +1289,9 @@ msgstr "Nouvelle tentative sur dernière opération (tentative {0})"
 
 msgid "Right"
 msgstr "Droit"
+
+msgid "Role-Playing"
+msgstr "Jeu de rôle"
 
 msgid "Running: Emulator"
 msgstr "En cours d'exécution : Emulateur"
@@ -1174,11 +1356,21 @@ msgstr "Analyse des Jeux"
 msgid "Scanning games ({count} scanned)"
 msgstr "Analyse des Jeux ({count} scannés)"
 
+msgid "Search Results"
+msgstr "Résultats de la recherche"
+
+#, python-brace-format
+msgid "Search: {0}_"
+msgstr "Recherche : {0}_"
+
 msgid "Select Destination Directory"
 msgstr "Sélectionner le Répertoire de Destination"
 
 msgid "Select First Letter"
 msgstr "Sélectionnez la Première Lettre"
+
+msgid "Select Genre"
+msgstr "Sélectionnez le genre"
 
 msgid "Select Keyword"
 msgstr "Sélectionnez le Mot Clé"
@@ -1194,6 +1386,9 @@ msgstr "Sélectionner Plusieurs Disquettes"
 
 msgid "Select Platform"
 msgstr "Sélectionnez la Plateforme"
+
+msgid "Select Players"
+msgstr "Sélectionnez le nombre de joueurs"
 
 msgid "Select Source Directory"
 msgstr "Sélectionner le Répertoire Source"
@@ -1214,11 +1409,20 @@ msgstr "Paramètres"
 msgid "Setup Wizard"
 msgstr "Assistant de Configuration"
 
+msgid "Shoot 'em up"
+msgstr "Shoot 'em up"
+
+msgid "Shooter"
+msgstr "Tir"
+
 msgid "Show Bezel"
 msgstr "Montrer le Bezel"
 
 msgid "Shuffle"
 msgstr "Aléatoire"
+
+msgid "Simulation"
+msgstr "Simulation"
 
 msgid "Six Button Control Pad"
 msgstr ""
@@ -1243,6 +1447,9 @@ msgstr "Le répertoire spécifié n'existe pas"
 
 msgid "Specify global options and settings which does not have UI controls"
 msgstr "Spécifier les options et les paramètres globaux qui ne disposent pas de contrôles d'interface utilisateur"
+
+msgid "Sports"
+msgstr "Sport"
 
 msgid "Square Pixels"
 msgstr "Pixels Carrés"
@@ -1271,6 +1478,9 @@ msgstr "Arrêter"
 msgid "Stopped by user"
 msgstr "Arrêté par l'utilisateur"
 
+msgid "Strategy"
+msgstr "Stratégie"
+
 msgid "Swap left and right CTRL keys"
 msgstr "Echanger les touches CTRL gauches et droites"
 
@@ -1297,6 +1507,9 @@ msgstr "Lecteur de Cassette"
 
 msgid "Terms of Download"
 msgstr "Conditions de Téléchargement"
+
+msgid "Text Adventure"
+msgstr "Aventure textuelle"
 
 msgid "Texture filter"
 msgstr "Filtre de texture"
@@ -1395,6 +1608,9 @@ msgstr "Utilisation de la ROM Kickstart de Remplacement"
 msgid "V-Sync"
 msgstr "V-Sync"
 
+msgid "Variant"
+msgstr "Variante"
+
 msgid "Video"
 msgstr "Vidéo"
 
@@ -1424,6 +1640,9 @@ msgstr "WHDLoad"
 
 msgid "WHDLoad Arguments"
 msgstr "Arguments de WHDLoad"
+
+msgid "Wargame"
+msgstr "Wargame"
 
 msgid "Warning"
 msgstr "Avertissement"
@@ -1468,6 +1687,18 @@ msgid "Zorro III Fast Memory"
 msgstr "Mémoire Rapide Zorro III"
 
 #, python-brace-format
+msgid "{0} (not usable here)"
+msgstr "{0} (inutilisable ici)"
+
+#, python-brace-format
+msgid "{0}-{1}, taking turns"
+msgstr "{0} à {1}, chacun son tour"
+
+#, python-brace-format
+msgid "{0}-{1}, {2} at once"
+msgstr "{0} à {1}, {2} en même temps"
+
+#, python-brace-format
 msgid "{amiga_model} with < 2 MB chip memory"
 msgstr "{amiga_model} avec < 2 MB mémoire chip"
 
@@ -1504,4 +1735,10 @@ msgstr ""
 
 msgid "Warn when CPU governor is not 'performance'"
 msgstr ""
+
+msgid "← Read more"
+msgstr "← Lire la suite"
+
+msgid "↑ ↓ Scroll   → Back"
+msgstr "↑ ↓ Défiler   → Retour"
 
