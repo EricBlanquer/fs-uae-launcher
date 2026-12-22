@@ -206,9 +206,11 @@ def render_bottom_bar_text(item):
             if text not in companies:
                 text_str = text_str + " \u00b7 " + text
                 companies.add(text)
+    companies_left = 1920 - 30
     if len(text_str) > 3:
         text_str = text_str[3:]  # remove initial middle dot
         tw, th = Render.get().measure_text(text_str, Font.subtitle_font)
+        companies_left -= tw
         Render.get().text(
             text_str,
             Font.subtitle_font,
@@ -224,9 +226,21 @@ def render_bottom_bar_text(item):
     )
     if platform_str:
         platform_str = PlatformHandler.get_platform_name(platform_str).upper()
-    if len(platform_str) >= 3:
-        # tw, th = Render.get().measure_text(platform_str, Font.subtitle_font)
+    words = [platform_str] if len(platform_str) >= 3 else []
+    for genre in getattr(item, "genres", []):
+        text = " \u00b7 ".join(words + [genre.upper()])
+        text_width = Render.get().measure_text(text, Font.subtitle_font)[0]
+        if x + text_width > companies_left - 40:
+            break
+        words.append(genre.upper())
+    if words:
         Render.get().text(
-            platform_str, Font.subtitle_font, x, y, 0, shadow=True, color=color
+            " \u00b7 ".join(words),
+            Font.subtitle_font,
+            x,
+            y,
+            0,
+            shadow=True,
+            color=color,
         )
     return
