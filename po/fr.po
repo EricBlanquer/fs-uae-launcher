@@ -1544,6 +1544,9 @@ msgstr "Basculer Entre le Mode Fenêtré et Plein Ecran"
 msgid "Toggle quick settings sidebar"
 msgstr "Basculer les paramètres rapides de la barre latérale"
 
+msgid "Translating the description…"
+msgstr "Traduction de la description…"
+
 msgid "Turbo"
 msgstr "Turbo"
 

@@ -137,8 +137,8 @@ class TranslatorTestCase(unittest.TestCase):
     ) -> None:
         post = mymemory(FRENCH)
         translator = self.translator(post)
-        self.assertEqual(translator.translation(DESCRIPTION), "")
-        self.assertEqual(translator.translation(DESCRIPTION), "")
+        self.assertIsNone(translator.translation(DESCRIPTION))
+        self.assertIsNone(translator.translation(DESCRIPTION))
         self.assertEqual(len(self.started), 1)
         self.started[0]()
         self.assertEqual(
@@ -151,9 +151,8 @@ class TranslatorTestCase(unittest.TestCase):
         again = self.translator(
             mock.Mock(side_effect=AssertionError("asked again"))
         )
-        again.translation(DESCRIPTION)
-        self.started[-1]()
         self.assertEqual(again.translation(DESCRIPTION), FRENCH[DESCRIPTION])
+        self.assertEqual(len(self.started), 1)
 
     def test_a_long_description_is_asked_in_pieces(self) -> None:
         text = "One. " * 100 + "Two."
@@ -298,29 +297,55 @@ class DescriptionTranslatorTestCase(unittest.TestCase):
 
 
 class TranslatedPanelTestCase(unittest.TestCase):
-    def test_the_panel_shows_the_translation_once_it_is_known(self) -> None:
-        translations = {}
+    def setUp(self) -> None:
+        self.translations = {}
         font = SimpleNamespace(size=20)
         render = SimpleNamespace(
             measure_text=lambda text, font: (10 * len(text), 20)
         )
-        with (
+        for patch in [
             mock.patch.object(Font, "list_subtitle_font", font),
             mock.patch.object(Font, "main_path_font", font),
             mock.patch.object(Render, "get", return_value=render),
             mock.patch(
                 "arcade.glui.gamemenu.translated_description",
-                side_effect=lambda text: translations.get(text, ""),
+                side_effect=lambda text: (
+                    self.translations.get(text) if text else text
+                ),
             ),
-        ):
-            panel = GameInfoPanel()
-            values = {"description": "A game.", "publisher": "Lankhor"}
-            panel.layout(values)
-            self.assertEqual(panel.rows, [("Publisher", "Lankhor")])
-            self.assertEqual(panel.lines, [])
-            translations["A game."] = "Un jeu."
-            panel.layout(values)
-            self.assertEqual(panel.lines, ["Un jeu."])
+        ]:
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def test_the_panel_shows_the_translation_once_it_is_known(self) -> None:
+        panel = GameInfoPanel()
+        values = {"description": "A game.", "publisher": "Lankhor"}
+        panel.layout(values)
+        self.assertEqual(panel.rows, [("Publisher", "Lankhor")])
+        self.assertEqual(panel.lines, [])
+        self.assertTrue(panel.translating)
+        self.translations["A game."] = "Un jeu."
+        panel.layout(values)
+        self.assertEqual(panel.lines, ["Un jeu."])
+        self.assertFalse(panel.translating)
+
+    def test_a_game_without_description_is_not_being_translated(
+        self,
+    ) -> None:
+        panel = GameInfoPanel()
+        panel.layout({"publisher": "Lankhor"})
+        self.assertEqual(panel.lines, [])
+        self.assertFalse(panel.translating)
+
+    def test_the_next_game_does_not_keep_the_previous_description(
+        self,
+    ) -> None:
+        self.translations["A game."] = "Un jeu."
+        panel = GameInfoPanel()
+        panel.layout({"description": "A game."})
+        panel.layout({"description": "Another game."})
+        self.assertEqual(panel.lines, [])
+        self.assertTrue(panel.translating)
 
     def test_a_non_breaking_space_keeps_its_words_together(self) -> None:
         self.assertEqual(

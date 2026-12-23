@@ -90,11 +90,11 @@ def start_thread(function):
 
 
 class Translator:
-    """translation(text) answers at once: the translation when it is known, ""
-    while it is read from the cache or asked from MyMemory in the background,
-    text itself when it cannot be translated. on_done is called once a
-    translation is known. MyMemory translates 5,000 characters a day for
-    nothing, 50,000 with an e-mail address."""
+    """translation(text) answers at once: the translation when it is known or
+    in the cache, None while it is asked from MyMemory in the background, text
+    itself when it cannot be translated. on_done is called once a translation
+    asked from MyMemory is known. MyMemory translates 5,000 characters a day
+    for nothing, 50,000 with an e-mail address."""
 
     def __init__(
         self,
@@ -120,19 +120,26 @@ class Translator:
         with self.lock:
             if text in self.translations:
                 return self.translations[text]
-            self.translations[text] = ""
-        self.start(lambda: self.translate(text))
+        translation = self.cached(text)
         with self.lock:
-            return self.translations[text]
+            self.translations[text] = translation
+        if translation is None:
+            self.start(lambda: self.translate(text))
+        return translation
+
+    def path(self, text):
+        name = hashlib.sha1(text.encode("UTF-8")).hexdigest() + ".txt"
+        return os.path.join(self.directory, self.language, name)
+
+    def cached(self, text):
+        try:
+            with open(self.path(text), encoding="UTF-8") as f:
+                return f.read()
+        except (OSError, UnicodeError):
+            return None
 
     def translate(self, text):
-        name = hashlib.sha1(text.encode("UTF-8")).hexdigest() + ".txt"
-        path = os.path.join(self.directory, self.language, name)
-        try:
-            with open(path, encoding="UTF-8") as f:
-                translation = f.read()
-        except (OSError, UnicodeError):
-            translation = self.download(text, path)
+        translation = self.download(text, self.path(text))
         with self.lock:
             self.translations[text] = translation
         self.on_done()
@@ -205,7 +212,7 @@ def description_translator():
 
 
 def translated_description(text):
-    """The game's description in the launcher's language; "" while it is being
-    translated."""
+    """The game's description in the launcher's language; None while it is
+    being translated."""
     translator = description_translator()
     return translator.translation(text) if translator else text
