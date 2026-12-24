@@ -297,6 +297,7 @@ binaries = {
     "18.3": {"b126b899d57f81a7646787776893416c20f43ec2": "C/WHDLoad"},
     "18.4": {"58efb174f54c67c7c48a7c1bff033c6d7a9884cb": "C/WHDLoad"},
     "18.5": {"d6b706bfbfe637bd98cd657114eea630b7d2dcc7": "C/WHDLoad"},
+    "19.2": {"85c0a13bf855ca8c6b21fb84b85e14a0929741ed": "C/WHDLoad"},
 }
 default_whdload_prefs = """
 ; wait for button pressed (slave must support this)

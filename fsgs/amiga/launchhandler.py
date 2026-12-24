@@ -990,6 +990,12 @@ class LaunchHandler(object):
         abs_path = os.path.join(dest_dir, rel_path)
         name = os.path.basename(rel_path)
         self.on_progress(gettext("Downloading {0}...".format(name)))
+        path = self.fsgs.file.find_by_sha1(sha1)
+        if path:
+            os.makedirs(os.path.dirname(abs_path), exist_ok=True)
+            with open(abs_path, "wb") as f:
+                f.write(self.fsgs.file.open(path).read())
+            return
         Downloader.install_file_by_sha1(sha1, name, abs_path)
 
     def copy_setpatch(self, base_dir):
