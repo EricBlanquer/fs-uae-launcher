@@ -1284,6 +1284,10 @@ msgid "Restoring changes..."
 msgstr "Restauration des Changements"
 
 #, python-brace-format
+msgid "Resume {0}"
+msgstr "Reprendre {0}"
+
+#, python-brace-format
 msgid "Retrying last operation (attempt {0})"
 msgstr "Nouvelle tentative sur dernière opération (tentative {0})"
 
