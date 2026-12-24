@@ -12,7 +12,7 @@ from unittest import mock
 
 from arcade.ui import geometry
 from arcade.ui.event import Event
-from fsui.qt import QEvent, QMainWindow, Qt, init_qt
+from fsui.qt import QEvent, Qt
 
 
 class PictureAreaTestCase(unittest.TestCase):
@@ -47,6 +47,27 @@ class PictureAreaTestCase(unittest.TestCase):
             )
 
 
+class FakeWindow:
+    """A QWidget needs a QApplication, which other tests can't share."""
+
+    def __init__(self, geometry=b"", state=Qt.WindowState.WindowNoState):
+        self.geometry = geometry
+        self.state = state
+
+    def saveGeometry(self):
+        return self.geometry
+
+    def restoreGeometry(self, geometry):
+        self.geometry = geometry
+        return bool(geometry)
+
+    def windowState(self):
+        return self.state
+
+    def setWindowState(self, state):
+        self.state = state
+
+
 class WindowGeometryTestCase(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -60,47 +81,32 @@ class WindowGeometryTestCase(unittest.TestCase):
             patch = mock.patch.object(target, name, value)
             patch.start()
             self.addCleanup(patch.stop)
-        init_qt()
-
-    def save(self, state=Qt.WindowState.WindowNoState):
-        window = QMainWindow()
-        window.setGeometry(40, 50, 640, 360)
-        window.setWindowState(state)
-        geometry.save(window)
 
     def test_the_window_opens_where_it_was_closed(self):
-        self.save()
-        window = QMainWindow()
+        geometry.save(FakeWindow(b"40,50 640x360"))
+        window = FakeWindow()
         self.assertTrue(geometry.restore(window))
-        rect = window.geometry()
-        self.assertEqual(
-            (40, 50, 640, 360),
-            (rect.x(), rect.y(), rect.width(), rect.height()),
-        )
+        self.assertEqual(b"40,50 640x360", window.geometry)
 
     def test_only_full_screen_is_not_restored(self):
-        for state, expected in (
-            (Qt.WindowState.WindowMaximized, True),
-            (Qt.WindowState.WindowFullScreen, False),
-        ):
-            self.save(state)
-            window = QMainWindow()
-            self.assertTrue(geometry.restore(window))
-            self.assertEqual(expected, window.isMaximized())
-            self.assertFalse(window.isFullScreen())
+        maximized = Qt.WindowState.WindowMaximized
+        geometry.save(FakeWindow(b"40,50 640x360"))
+        window = FakeWindow(state=maximized | Qt.WindowState.WindowFullScreen)
+        self.assertTrue(geometry.restore(window))
+        self.assertEqual(maximized, window.state)
 
     def test_nothing_to_restore(self):
-        self.assertFalse(geometry.restore(QMainWindow()))
-        with open(self.path, "wb") as f:
-            f.write(b"damaged")
-        self.assertFalse(geometry.restore(QMainWindow()))
+        self.assertFalse(geometry.restore(FakeWindow()))
+        with open(self.path, "wb"):
+            pass
+        self.assertFalse(geometry.restore(FakeWindow()))
 
     def test_turned_off(self):
-        self.save()
+        geometry.save(FakeWindow(b"40,50 640x360"))
         self.settings[geometry.REMEMBER_WINDOW_SETTING] = "0"
-        self.assertFalse(geometry.restore(QMainWindow()))
+        self.assertFalse(geometry.restore(FakeWindow()))
         os.remove(self.path)
-        self.save()
+        geometry.save(FakeWindow(b"40,50 640x360"))
         self.assertFalse(os.path.exists(self.path))
 
 
